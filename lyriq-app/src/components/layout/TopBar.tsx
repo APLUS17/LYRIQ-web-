@@ -1,12 +1,7 @@
 import { Plus } from 'lucide-react';
 import { TOUCH_TARGETS } from '../../styles/tokens';
 
-interface TopBarProps {
-  onMenuClick: () => void;
-  title?: string;
-}
-
-export const TopBar = ({ onMenuClick, title = "[untitled]" }: TopBarProps) => {
+export const TopBar = () => {
   return (
     <div className="sticky top-0 z-30 bg-white border-b border-gray-200 px-4 py-3">
       <div className="flex items-center justify-center">

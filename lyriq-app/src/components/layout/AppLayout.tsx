@@ -53,19 +53,6 @@ And I'll find my way again`,
     }
   };
 
-  const getPageTitle = () => {
-    switch (activeSection) {
-      case 'explore':
-        return 'Explore LYRIQs';
-      case 'mumbl':
-        return 'MUMBL';
-      case 'editor':
-        return 'Moving Forward';
-      default:
-        return '[untitled]';
-    }
-  };
-
   const renderContent = () => {
     switch (activeSection) {
       case 'explore':
@@ -115,10 +102,7 @@ And I'll find my way again`,
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col">
         {/* Top Bar */}
-        <TopBar 
-          onMenuClick={() => {}}
-          title={getPageTitle()}
-        />
+        <TopBar />
 
         {/* Main Content */}
         <main className="flex-1 overflow-y-auto">

@@ -1,4 +1,4 @@
-import { Search, User, MoreHorizontal, Plus } from 'lucide-react';
+import { Search, MoreHorizontal } from 'lucide-react';
 import { TOUCH_TARGETS } from '../../styles/tokens';
 
 interface SidebarProps {
@@ -8,7 +8,7 @@ interface SidebarProps {
   onSectionChange: (section: 'explore' | 'mumbl') => void;
 }
 
-export const Sidebar = ({ isOpen, onClose, activeSection, onSectionChange }: SidebarProps) => {
+export const Sidebar = ({ activeSection, onSectionChange }: SidebarProps) => {
   return (
     <div className="h-full flex flex-col bg-white">
       {/* Status Bar */}
