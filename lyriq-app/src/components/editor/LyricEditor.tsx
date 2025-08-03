@@ -114,10 +114,29 @@ export const LyricEditor = ({
     return count + section.content.split('\n').filter(line => line.trim().length > 0).length;
   }, 0);
 
+  // Check if all sections are empty
+  const allSectionsEmpty = sections.every(section => !section.content.trim());
+
+  if (allSectionsEmpty) {
+    return (
+      <div className="w-full max-w-4xl mx-auto flex items-center justify-center min-h-[60vh]">
+        <div className="text-center">
+          <div className="flex items-center justify-center gap-2 mb-4">
+            <span className="text-lg text-gray-600">Ask an</span>
+            <button className="p-3 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors">
+              <Plus className="w-6 h-6 text-gray-600" />
+            </button>
+          </div>
+          <p className="text-sm text-gray-500">Start writing your lyrics...</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="w-full max-w-2xl mx-auto mobile-container space-y-4">
-      {/* Enhanced Header with Song Info */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 space-y-4 sm:space-y-0">
+    <div className="w-full max-w-4xl mx-auto space-y-4">
+      {/* Simple Header */}
+      <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
           <div className="bg-accentBlue rounded-xl p-2 shadow-md">
             <Music className="w-5 h-5 text-white" />

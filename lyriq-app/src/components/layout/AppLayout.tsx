@@ -9,8 +9,7 @@ type AppSection = 'explore' | 'mumbl' | 'editor';
 type ExploreTab = 'songs' | 'verses' | 'collections';
 
 export const AppLayout = () => {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<AppSection>('explore');
+  const [activeSection, setActiveSection] = useState<AppSection>('editor'); // Default to editor
   const [activeExploreTab, setActiveExploreTab] = useState<ExploreTab>('songs');
 
   // Sample lyric editor data
@@ -89,34 +88,43 @@ And I'll find my way again`,
         );
       default:
         return (
-          <ExplorePage 
-            activeTab={activeExploreTab}
-            onTabChange={setActiveExploreTab}
-          />
+          <div className="p-4">
+            <LyricEditor 
+              initialSections={sections}
+              onSectionsChange={handleSectionsChange}
+              autoSave={true}
+              songTitle="Moving Forward"
+            />
+          </div>
         );
     }
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Top Bar */}
-      <TopBar 
-        onMenuClick={() => setSidebarOpen(true)}
-        title={getPageTitle()}
-      />
+    <div className="min-h-screen bg-gray-50 flex">
+      {/* Fixed Sidebar */}
+      <div className="w-70 bg-white border-r border-gray-200 flex-shrink-0" style={{ width: '280px' }}>
+        <Sidebar
+          isOpen={true}
+          onClose={() => {}}
+          activeSection={activeSection === 'editor' ? 'mumbl' : activeSection}
+          onSectionChange={handleSectionChange}
+        />
+      </div>
 
-      {/* Sidebar */}
-      <Sidebar
-        isOpen={sidebarOpen}
-        onClose={() => setSidebarOpen(false)}
-        activeSection={activeSection === 'editor' ? 'mumbl' : activeSection}
-        onSectionChange={handleSectionChange}
-      />
+      {/* Main Content Area */}
+      <div className="flex-1 flex flex-col">
+        {/* Top Bar */}
+        <TopBar 
+          onMenuClick={() => {}}
+          title={getPageTitle()}
+        />
 
-      {/* Main Content */}
-      <main className="pb-4">
-        {renderContent()}
-      </main>
+        {/* Main Content */}
+        <main className="flex-1 overflow-y-auto">
+          {renderContent()}
+        </main>
+      </div>
     </div>
   );
 };
